@@ -122,10 +122,11 @@ In the mysql shell enter
     source mysql_import.sql
  and leave the shell with 
   
-  exit
+    exit
 
 Copy Lukida to /var/www/html 
-  The result should be:
+  
+ The result should be:
   
      /var/www/html/lukida/libraries/...
                          /kernel/...
