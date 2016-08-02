@@ -6,9 +6,11 @@ User for Apache is called www-data
 
 ## Installation
 * Install Tools
+  
     sudo apt-get –y install nano mc
 
 * Install Apache
+  
     sudo apt-get -y install apache2
 
 * Check Apache
