@@ -1,17 +1,17 @@
 Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server
 
 # Assumptions
-# User for Lukida is called lukida
-# User for Apache is called www-data
+User for Lukida is called lukida
+User for Apache is called www-data
 
-# Install Tools
+* Install Tools
     sudo apt-get –y install nano mc
 
-# Install Apache
-sudo apt-get -y install apache2
+* Install Apache
+    sudo apt-get -y install apache2
 
-# Check Apache
-service apache2 status
+* Check Apache
+    service apache2 status
 
 # Check Apache using the ip-adress of ifconfig in your browser
 # Example Beispiel http://192.168.2.100/
