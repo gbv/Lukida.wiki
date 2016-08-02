@@ -1,9 +1,10 @@
-Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server
+# Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server
 
-# Assumptions
+## Assumptions
 User for Lukida is called lukida
 User for Apache is called www-data
 
+## Installation
 * Install Tools
     sudo apt-get –y install nano mc
 
@@ -13,30 +14,31 @@ User for Apache is called www-data
 * Check Apache
     service apache2 status
 
-# Check Apache using the ip-adress of ifconfig in your browser
-# Example Beispiel http://192.168.2.100/
-# Remember this aurl for later tests
+* Check Apache using the ip-adress of ifconfig in your browser
+Example http://192.168.2.100/
+Remember this aurl for later tests
 
-# Install MySQL (Enter Password and remember it)
-sudo apt-get -y install mysql-server 
+* Install MySQL (Enter Password and remember it)
+    sudo apt-get -y install mysql-server 
 
-# Secure MySQL
-mysql_secure_installation
-# Answer the questions based on your security guidelines
+* Secure MySQL
+    mysql_secure_installation
+Answer the questions based on your security guidelines
  
-# Check MySQL
-service mysql status
+* Check MySQL
+    service mysql status
  
-# Install PHP and related Apache-modules
-sudo apt-get -y install php libapache2-mod-php7.0
+* Install PHP and related Apache-modules
+    sudo apt-get -y install php libapache2-mod-php7.0
  
-# Create a testfile 
-sudo nano /var/www/html/info.php
+* Create a testfile 
+    sudo nano /var/www/html/info.php
+Enter this text
      <?php
         Phpinfo();
      ?>
  
-# Enable fileaccess for webserver
+* Enable fileaccess for webserver
 sudo chown lukida:www-data /var/www/html/info.php
  
 # Restart Webserver
