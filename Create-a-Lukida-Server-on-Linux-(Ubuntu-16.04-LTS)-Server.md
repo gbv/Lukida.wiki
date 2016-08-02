@@ -5,11 +5,11 @@ User for Lukida is called lukida
 User for Apache is called www-data
 
 ## Installation
-* Install Tools
+Install Tools
   
     sudo apt-get –y install nano mc
 
-* Install Apache
+Install Apache
   
     sudo apt-get -y install apache2
 
