@@ -13,17 +13,20 @@ Install Apache
   
     sudo apt-get -y install apache2
 
-* Check Apache
+Check Apache
     service apache2 status
 
-* Check Apache using the ip-adress of ifconfig in your browser
+Check Apache using the ip-adress of ifconfig in your browser
+  
 Example http://192.168.2.100/
 Remember this aurl for later tests
 
-* Install MySQL (Enter Password and remember it)
+Install MySQL (Enter Password and remember it)
+  
     sudo apt-get -y install mysql-server 
 
-* Secure MySQL
+Secure MySQL
+  
     mysql_secure_installation
 Answer the questions based on your security guidelines
  
