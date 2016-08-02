@@ -1,7 +1,8 @@
-# Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server
+# Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server using php7.
+This document lists the steps to install Lukida on "Ubuntu 16.04 LTS Server". Additionally the pecl solr driver package will be configured, compiled and installed.
 
 ## Assumptions
-* User for Lukida is called lukida
+* User for Lukida is created and called lukida
 * User for Apache is called www-data
 
 ## Installation
@@ -145,6 +146,21 @@ User Lukida into group www-data
 Create Virtual Host
   
     sudo nano /etc/apache2/sites-available/lukida.conf
+
+Enter this virtual host and adapt it to your needs by replacing the bracket values
+  
+    <VirtualHost *:80>
+        ServerName <Yourdomain>
+        DocumentRoot /var/www/html/lukida/libraries/<lukida_xxx>
+        SetEnv LIBRARY "<xxx>"
+        SetEnv MODE "development"
+        <Directory /var/www/html/lukida/libraries/<lukida_xxx>>
+            DirectoryIndex index.php
+            AllowOverride All
+            Order allow,deny
+            Allow from all
+        </Directory>
+    </VirtualHost>
 
 Activate it
   
