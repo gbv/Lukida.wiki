@@ -5,7 +5,7 @@ Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server
 # User for Apache is called www-data
 
 # Install Tools
-sudo apt-get –y install nano mc
+    sudo apt-get –y install nano mc
 
 # Install Apache
 sudo apt-get -y install apache2
