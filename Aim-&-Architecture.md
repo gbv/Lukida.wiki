@@ -1,8 +1,8 @@
 #Aims of Lukida
 ##Aims of Lukida for Users
-*Easy to use / Self-Explaining / Modern 
-*Usable on all modern devices like smartphones, tablets, laptops, PCs, TVs
-*Fast
+* Easy to use / Self-Explaining / Modern 
+* Usable on all modern devices like smartphones, tablets, laptops, PCs, TVs
+* Fast
 
 #Aims of Lukida for Libraries
 +Support all business cases of their library easily
