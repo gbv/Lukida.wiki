@@ -1,7 +1,7 @@
 #Aims of Lukida
 ##Aims of Lukida for Users
 * Easy to use / Self-Explaining / Modern 
-* Usable on all modern devices like smartphones, tablets, laptops, PCs, TVs
+* Usable on all modern devices like smartphones, tablets, laptops, PCs, TVs (responsive)
 * Fast
 
 #Aims of Lukida for Libraries
@@ -20,5 +20,4 @@
 * Configurable by ini-Files
 * Customizable by HTML, CSS5 and JaveScript
 * Customizable by PHP
-
-#Architecture of Lukida
+* Clear separation between core and library dependent stuff
