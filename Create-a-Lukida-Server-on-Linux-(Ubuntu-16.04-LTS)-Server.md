@@ -1,9 +1,8 @@
 # Create a Lukida Server on Linux (Ubuntu 16.04 LTS) Server
 
 ## Assumptions
-User for Lukida is called lukida
-  
-User for Apache is called www-data
+* User for Lukida is called lukida
+* User for Apache is called www-data
 
 ## Installation
 Install Tools
@@ -21,7 +20,7 @@ Check Apache
 Check Apache using the ip-adress of ifconfig in your browser
   
     http://192.168.2.100/
-Remember this aurl for later tests
+ (Remember this url for later tests)
 
 Install MySQL (Enter Password and remember it)
   
@@ -30,7 +29,7 @@ Install MySQL (Enter Password and remember it)
 Secure MySQL
   
     mysql_secure_installation
-Answer the questions based on your security guidelines
+ Answer the questions based on your security guidelines
  
 Check MySQL
   
@@ -44,9 +43,10 @@ Create a testfile
   
     sudo nano /var/www/html/info.php
 Enter this text
-     <?php
-        Phpinfo();
-     ?>
+  
+    <?php
+      Phpinfo();
+    ?>
  
 Enable fileaccess for webserver
   
@@ -74,60 +74,84 @@ Restart Webserver
   
     sudo service apache2 restart
  
-# Browser Test (You should see a PHP Info Screen containing more installed modules)
-http://192.168.2.100//info.php
+Browser Test (You should see a PHP Info Screen containing more installed modules)
+  
+    http://192.168.2.100//info.php
  
-# Install PhpMyAdmin (Choose apache2, Answer with Yes and enter and remember your password)
-sudo apt-get -y install phpmyadmin    
+Install PhpMyAdmin (Choose apache2, Answer with Yes and enter and remember your password)
+  
+    sudo apt-get -y install phpmyadmin    
  
-# Browser Test
-http://192.168.2.100/phpmyadmin
-# Login to phpMyAdmin and create a new new user „lukida“ with a password and with hostname localhost and check "Create a database for that user and grant specific global privileges"
- 
-# Download and Compile the Solr PECL Extension (Will take some time)
-sudo pecl install solr   (No, Enter, Enter)
- 
-# Add the Extension to the system
-sudo nano /etc/php/7.0/apache2/php.ini
+Browser Test
+  
+    http://192.168.2.100/phpmyadmin
 
-  (Find the Extention section and add these lines)
-  ; Solr Extension
-  extension=solr.so
+Login to phpMyAdmin and create a new new user „lukida“ with a password and with hostname localhost and check "Create a database for that user and grant specific global privileges"
  
-# Install PEAR Klasse File_MARC
-sudo pear install File_MARC
+Download and Compile the Solr PECL Extension (Will take some time)
+  
+    sudo pecl install solr   (No, Enter, Enter)
+ 
+Add the Extension to the system
+  
+    sudo nano /etc/php/7.0/apache2/php.ini
 
-# Restart Apache
-sudo service apache2 restart 
+ (Find the Extention section and add these lines)
+    ; Solr Extension
+    extension=solr.so
+ 
+Install PEAR Klasse File_MARC
+  
+    sudo pear install File_MARC
 
-# Browser Test (You should see a PHP Info Screen containing a new solr module)
-http://192.168.2.100//info.php
+Restart Apache
+  
+    sudo service apache2 restart 
 
-# Import database
-mysql -hlocalhost -ulukida -plukida lukida
-	source lukida.sql
+Browser Test (You should see a PHP Info Screen containing a new solr module)
+  
+    http://192.168.2.100//info.php
 
-# Copy Lukida to /var/www/html 
-# The result should by /var/www/html/lukida/libraries/...
-#                                          /kernel/...
- 
-# Enable fileaccess for webserver
-cd /var/www/html
-sudo chown –R lukida:www-data lukida
-cd /var/www/html/lukida/libraries
-sudo chmod o+w luikida_jena
- 
-# User Lukida into group www-data 
-sudo usermod -a -G www-data lukida
- 
-# Create Virtual Host
-sudo nano /etc/apache2/sites-available/lukida.conf
+Import database
 
-# Activate it
-cd /etc/apache2/sites-enabled
-ln –s ../sites-available/lukida.conf
+    cd /var/www/html/lukida
+    mysql -hlocalhost -ulukida -p<Password> lukida
+
+In the mysql shell enter
+  
+    source mysql_import.sql
+ and leave the shell with 
+  
+  exit
+
+Copy Lukida to /var/www/html 
+  The result should be:
+  
+     /var/www/html/lukida/libraries/...
+                         /kernel/...
  
-# Restart Webserver
-sudo service apache2 restart
+Enable fileaccess for webserver
+  
+    cd /var/www/html
+    sudo chown –R lukida:www-data lukida
+    cd /var/www/html/lukida/libraries
+    sudo chmod o+w luikida_jena
  
-# Done
+User Lukida into group www-data 
+  
+    sudo usermod -a -G www-data lukida
+ 
+Create Virtual Host
+  
+    sudo nano /etc/apache2/sites-available/lukida.conf
+
+Activate it
+  
+    cd /etc/apache2/sites-enabled
+    ln –s ../sites-available/lukida.conf
+ 
+Restart Webserver
+  
+    sudo service apache2 restart
+ 
+Done
