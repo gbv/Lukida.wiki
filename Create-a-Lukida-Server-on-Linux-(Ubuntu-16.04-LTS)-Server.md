@@ -7,17 +7,20 @@ User for Apache is called www-data
 
 ## Installation
 Install Tools
+  
     sudo apt-get –y install nano mc
 
 Install Apache
+  
     sudo apt-get -y install apache2
 
 Check Apache
+  
     service apache2 status
 
 Check Apache using the ip-adress of ifconfig in your browser
   
-Example http://192.168.2.100/
+    http://192.168.2.100/
 Remember this aurl for later tests
 
 Install MySQL (Enter Password and remember it)
@@ -29,38 +32,47 @@ Secure MySQL
     mysql_secure_installation
 Answer the questions based on your security guidelines
  
-* Check MySQL
+Check MySQL
+  
     service mysql status
  
-* Install PHP and related Apache-modules
+Install PHP and related Apache-modules
+  
     sudo apt-get -y install php libapache2-mod-php7.0
  
-* Create a testfile 
+Create a testfile 
+  
     sudo nano /var/www/html/info.php
 Enter this text
      <?php
         Phpinfo();
      ?>
  
-* Enable fileaccess for webserver
-sudo chown lukida:www-data /var/www/html/info.php
+Enable fileaccess for webserver
+  
+    sudo chown lukida:www-data /var/www/html/info.php
  
-# Restart Webserver
-sudo service apache2 restart
+Restart Webserver
+  
+    sudo service apache2 restart
  
-# Browser Test (You should see a PHP Info Screen containing installed modules)
-http://192.168.2.100//info.php
+Browser Test (You should see a PHP Info Screen containing installed modules)
+  
+    http://192.168.2.100//info.php
  
-# Install more Modules
-sudo apt-get -y install php7.0-mysql php7.0-curl php7.0-gd php7.0-intl php-pear php-imagick php7.0-imap php7.0-mcrypt php-memcache  php7.0-pspell php7.0-recode php7.0-sqlite3 php7.0-tidy php7.0-xmlrpc php7.0-xsl php7.0-mbstring php-gettext php-dev libcurl4-gnutls-dev xml2 libxml2-dev php-apcu openssh-server php-ssh2
+Install more Modules
+  
+    sudo apt-get -y install php7.0-mysql php7.0-curl php7.0-gd php7.0-intl php-pear php-imagick php7.0-imap php7.0-mcrypt php-memcache  php7.0-pspell php7.0-recode php7.0-sqlite3 php7.0-tidy php7.0-xmlrpc php7.0-xsl php7.0-mbstring php-gettext php-dev libcurl4-gnutls-dev xml2 libxml2-dev php-apcu openssh-server php-ssh2
  
-# Enable Apache Module
-sudo a2enmod ssl
-sudo a2enmod rewrite
-sudo a2ensite default-ssl
+Enable Apache Module
+  
+    sudo a2enmod ssl
+    sudo a2enmod rewrite
+    sudo a2ensite default-ssl
  
-# Restart Webserver
-sudo service apache2 restart
+Restart Webserver
+  
+    sudo service apache2 restart
  
 # Browser Test (You should see a PHP Info Screen containing more installed modules)
 http://192.168.2.100//info.php
