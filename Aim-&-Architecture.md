@@ -5,29 +5,20 @@
 * Fast
 
 #Aims of Lukida for Libraries
-+Support all business cases of their library easily
-  
-+Adaptable to optics of the library
-  
-+Integration of important interfaces
+* Support all business cases of their library easily
+* Adaptable to optics of the library
+* Integration of important interfaces
 
 #Aims of Lukida for Hosters
-+Easy to install / use
-  
-+Multiple Clients
-  
-+Small footprint
+* Easy to install / use
+* Multiple Clients
+* Small footprint
 
 #Aims of Lukida for Developers
-+Easy to learn 
-  
-+Less files
-  
-+Configurable by ini-Files
-  
-+Customizable by HTML, CSS5 and JaveScript
-  
-+Customizable by PHP
-  
+* Easy to learn 
+* Less files
+* Configurable by ini-Files
+* Customizable by HTML, CSS5 and JaveScript
+* Customizable by PHP
 
 #Architecture of Lukida
