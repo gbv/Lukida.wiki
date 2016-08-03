@@ -4,4 +4,4 @@ In this wiki we try to explain the concept of lukida and how to configure or use
 
 **The documentation is still constructed**
   
-Please check the available articles
+Please check the available pages
