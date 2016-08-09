@@ -59,7 +59,7 @@ Restart Webserver
  
 Browser Test (You should see a PHP Info Screen containing installed modules)
   
-    http://192.168.2.100//info.php
+    http://192.168.2.100/info.php
  
 Install more Modules
   
@@ -77,7 +77,7 @@ Restart Webserver
  
 Browser Test (You should see a PHP Info Screen containing more installed modules)
   
-    http://192.168.2.100//info.php
+    http://192.168.2.100/info.php
  
 Install PhpMyAdmin (Choose apache2, Answer with Yes and enter and remember your password)
   
@@ -111,7 +111,7 @@ Restart Apache
 
 Browser Test (You should see a PHP Info Screen containing a new solr module)
   
-    http://192.168.2.100//info.php
+    http://192.168.2.100/info.php
 
 Import database
 
